@@ -65,8 +65,8 @@ export default function ItemsPage() {
         </div>
 
         <div className="overflow-x-auto rounded-lg bg-white shadow">
-          <table className="w-full text-left">
-            <thead className="bg-gray-100">
+          <table className="w-full text-left text-gray-900">
+            <thead className="bg-gray-100 text-gray-900">
               <tr>
                 <th className="p-4">ID</th>
                 <th className="p-4">Item Name</th>
