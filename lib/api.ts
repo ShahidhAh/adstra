@@ -4,9 +4,16 @@ export interface Item {
   id: number;
   name: string;
   category: string;
+  size: string;
+  color: string;
   stock: number;
   price: string;
 }
+
+export type ItemPayload = Omit<Item, "id" | "size" | "color"> & {
+  size?: string;
+  color?: string;
+};
 
 export async function getItems(): Promise<Item[]> {
   const response = await fetch(API_URL);
@@ -28,7 +35,7 @@ export async function getItem(id: number): Promise<Item> {
   return response.json();
 }
 
-export async function createItem(data: Omit<Item, "id">) {
+export async function createItem(data: ItemPayload) {
   const response = await fetch(API_URL, {
     method: "POST",
     headers: {
@@ -44,7 +51,7 @@ export async function createItem(data: Omit<Item, "id">) {
   return response.json();
 }
 
-export async function updateItem(id: number, data: Omit<Item, "id">) {
+export async function updateItem(id: number, data: ItemPayload) {
   const response = await fetch(`${API_URL}${id}/`, {
     method: "PUT",
     headers: {

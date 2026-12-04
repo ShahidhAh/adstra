@@ -36,6 +36,8 @@ function EditItemContent() {
   const [formData, setFormData] = useState({
     name: "",
     category: "",
+    size: "",
+    color: "",
     stock: "",
     price: "",
   });
@@ -54,6 +56,8 @@ function EditItemContent() {
         setFormData({
           name: item.name,
           category: item.category,
+          size: item.size,
+          color: item.color,
           stock: String(item.stock),
           price: String(item.price),
         });
@@ -88,6 +92,8 @@ function EditItemContent() {
       await updateItem(itemId, {
         name: formData.name,
         category: formData.category,
+        size: formData.size,
+        color: formData.color,
         stock: Number(formData.stock),
         price: formData.price,
       });
@@ -191,6 +197,36 @@ function EditItemContent() {
               min="0"
               required
               className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2 text-gray-900 outline-none focus:border-blue-500"
+            />
+          </div>
+
+          <div>
+            <label className="mb-2 block font-medium text-gray-900">
+              Size
+            </label>
+
+            <input
+              type="text"
+              name="size"
+              value={formData.size}
+              onChange={handleChange}
+              placeholder="Enter item size"
+              className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2 text-gray-900 placeholder:text-gray-400 outline-none focus:border-blue-500"
+            />
+          </div>
+
+          <div>
+            <label className="mb-2 block font-medium text-gray-900">
+              Color
+            </label>
+
+            <input
+              type="text"
+              name="color"
+              value={formData.color}
+              onChange={handleChange}
+              placeholder="Enter item color"
+              className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2 text-gray-900 placeholder:text-gray-400 outline-none focus:border-blue-500"
             />
           </div>
 
