@@ -18,6 +18,8 @@ const categories = [
   "Other",
 ];
 
+const sizes = ["XS", "S", "M", "L", "XL", "XXL"];
+
 export default function EditItemPage() {
   return (
     <Suspense fallback={<p className="p-8">Loading item details...</p>}>
@@ -205,14 +207,19 @@ function EditItemContent() {
               Size
             </label>
 
-            <input
-              type="text"
+            <select
               name="size"
               value={formData.size}
               onChange={handleChange}
-              placeholder="Enter item size"
               className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2 text-gray-900 placeholder:text-gray-400 outline-none focus:border-blue-500"
-            />
+            >
+              <option value="">Select a size</option>
+              {sizes.map((size) => (
+                <option key={size} value={size}>
+                  {size}
+                </option>
+              ))}
+            </select>
           </div>
 
           <div>
