@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { getItem, updateItem } from "../../../../lib/api";
@@ -19,10 +19,19 @@ const categories = [
 ];
 
 export default function EditItemPage() {
+  return (
+    <Suspense fallback={<p className="p-8">Loading item details...</p>}>
+      <EditItemContent />
+    </Suspense>
+  );
+}
+
+function EditItemContent() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
 
   const itemId = Number(params.id);
+  const hasValidItemId = Number.isInteger(itemId) && itemId > 0;
 
   const [formData, setFormData] = useState({
     name: "",
@@ -31,9 +40,11 @@ export default function EditItemPage() {
     price: "",
   });
 
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(hasValidItemId);
   const [saving, setSaving] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(
+    hasValidItemId ? "" : "Invalid item ID."
+  );
 
   useEffect(() => {
     async function fetchItem() {
@@ -54,13 +65,10 @@ export default function EditItemPage() {
       }
     }
 
-    if (Number.isInteger(itemId) && itemId > 0) {
+    if (hasValidItemId) {
       fetchItem();
-    } else {
-      setError("Invalid item ID.");
-      setLoading(false);
     }
-  }, [itemId]);
+  }, [hasValidItemId, itemId]);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
